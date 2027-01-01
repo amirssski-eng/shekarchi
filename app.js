@@ -1,0 +1,13 @@
+const $=s=>document.querySelector(s);let API=(localStorage.getItem('shekarچی_api')||'').replace(/\/$/,'');
+const status=$('#status'),results=$('#results'),count=$('#count');
+function showMessage(t){results.innerHTML=`<div class="empty"><b>${t}</b></div>`;count.textContent='۰ پیشنهاد'}
+function fmt(n){return Number(n).toLocaleString('fa-IR')+' تومان'}
+function render(items){count.textContent=items.length.toLocaleString('fa-IR')+' پیشنهاد';if(!items.length){showMessage('برای این عبارت پیشنهاد ثبت‌شده‌ای پیدا نشد.');return}
+results.innerHTML=items.map(x=>`<article class="item"><h3>${esc(x.title||x.product_name||'کالا')}</h3><div class="price">${fmt(x.price)}</div><div class="meta">${esc(x.store_name||x.store||'فروشگاه')} · ${x.shipping==null?'هزینه ارسال نامشخص':'ارسال: '+fmt(x.shipping)} · ${esc(x.freshness||'')}</div>${x.product_url?`<a class="buy" href="${safeUrl(x.product_url)}" target="_blank" rel="noopener">مشاهده فروشگاه</a>`:''}</article>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){try{let x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:'#'}catch{return '#'}}
+async function search(q){if(!q.trim())return; if(!API){showMessage('سرور جست‌وجو هنوز تنظیم نشده است.');status.textContent='نیازمند اتصال سرور';return}status.textContent='در حال جست‌وجو…';try{let r=await fetch(API+'/v1/search?q='+encodeURIComponent(q));if(!r.ok)throw Error('خطای سرور '+r.status);let d=await r.json();render(d.offers||d.results||[]);status.textContent='جست‌وجو انجام شد'}catch(e){showMessage('ارتباط با سرور برقرار نشد. آدرس API را بررسی کن.');status.textContent='عدم اتصال'}}
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();search($('#query').value)});
+$('#voice').addEventListener('click',()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('جست‌وجوی صوتی در این مرورگر پشتیبانی نمی‌شود.');return}let r=new SR();r.lang='fa-IR';r.onresult=e=>{$('#query').value=e.results[0][0].transcript;search($('#query').value)};r.start()});
+$('#photo').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;if(!API){showMessage('برای جست‌وجوی تصویری ابتدا سرور باید متصل شود.');return}let fd=new FormData();fd.append('file',f);status.textContent='در حال ارسال عکس…';try{let r=await fetch(API+'/v1/search/image',{method:'POST',body:fd});if(!r.ok)throw Error();showMessage('عکس دریافت شد؛ تشخیص تصویری باید در سرور فعال باشد.');status.textContent='عکس ارسال شد'}catch{showMessage('ارسال عکس ناموفق بود.');status.textContent='خطا'}});
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
