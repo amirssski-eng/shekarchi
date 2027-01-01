@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="شکارچی قیمت؛ جست‌وجو و مقایسه قیمت کالاها">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+<title>شکارچی قیمت</title>
+</head>
+<body>
+<header><div class="brand"><span class="mark">ش</span><div><b>شکارچی قیمت</b><small>هوشمندانه‌تر خرید کن</small></div></div><span class="status" id="status">آماده جست‌وجو</span></header>
+<main>
+<section class="hero"><p class="eyebrow">مقایسه هوشمند کالاها</p><h1>قبل از خرید،<br><em>قیمت بهتر</em> را پیدا کن.</h1><p class="sub">نام کالا را وارد کن یا از جست‌وجوی صوتی و تصویری استفاده کن.</p></section>
+<section class="search-card">
+<form id="searchForm">
+<label for="query">نام کالا یا مدل دقیق</label>
+<div class="searchline"><input id="query" autocomplete="off" placeholder="مثلاً گوشی سامسونگ A55"><button class="go" type="submit">جست‌وجو</button></div>
+<div class="tools"><button type="button" id="voice">🎙 جست‌وجوی صوتی</button><label class="upload">📷 جست‌وجو با عکس<input id="photo" type="file" accept="image/*" hidden></label></div>
+</form>
+</section>
+<section class="results"><div class="result-head"><h2>نتایج جست‌وجو</h2><span id="count">۰ پیشنهاد</span></div><div id="results"><div class="empty"><div class="empty-icon">⌕</div><b>هنوز جست‌وجویی انجام نشده</b><p>نام کالا را وارد کن تا پیشنهادهای ثبت‌شده بررسی شوند.</p></div></div></section>
+<section class="notice" id="notice">برای نمایش قیمت‌ها باید سرور شکارچی به منبع قیمت واقعی فروشگاه‌ها متصل باشد. این نسخه قیمت ساختگی نشان نمی‌دهد.</section>
+</main>
+<footer>شکارچی قیمت <span>نسخه وب موبایل</span></footer>
+<script src="./app.js"></script>
+</body></html>
